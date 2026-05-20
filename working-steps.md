@@ -366,19 +366,19 @@ git commit -m "Add get_project_memory and update_project_memory tools"
 
 ---
 
-## Commit 11 — MCP resource: prompt-task skill
+## Commit 11 — MCP resource: promptcraft skill
 
-**Goal:** `promptcraft://skill/prompt-task` serves the full generic skill markdown. Thin stub in project loads this — logic never goes stale.
+**Goal:** `promptcraft://skill/promptcraft` serves the full generic skill markdown. Thin stub in project loads this — logic never goes stale.
 
 Files:
 - `src/mcp/resources/skillTemplate.js`
 
 `skillTemplate.js` exports:
-- `SKILL_CONTENT` — full markdown string for the generic prompt-task skill
+- `SKILL_CONTENT` — full markdown string for the generic promptcraft skill
 - `getTemplateContent(type)` — returns template file listing for a project type
-- Handler function for resource URIs: `promptcraft://skill/prompt-task` and `promptcraft://templates/{type}`
+- Handler function for resource URIs: `promptcraft://skill/promptcraft` and `promptcraft://templates/{type}`
 
-The skill content should be a complete, generic version of the prompt-task skill:
+The skill content should be a complete, generic version of the promptcraft skill:
 - Gathers: task type, repo scope, area, goal, context refs, acceptance criteria
 - Calls MCP tools in order: `get_project_config` → `gather_inputs` → `verify_codebase` → `generate_prompt` → `track_chain_state`
 - Explains chain enforcement logic
@@ -388,7 +388,7 @@ Update `src/mcp/server.js` to register resources.
 
 ```bash
 git add src/mcp/resources/
-git commit -m "Add MCP resource: promptcraft://skill/prompt-task skill content"
+git commit -m "Add MCP resource: promptcraft://skill/promptcraft skill content"
 ```
 
 ---
@@ -451,10 +451,10 @@ git commit -m "Add gather_inputs tool with TUI + AskUserQuestion fallback"
 
 Files:
 - `src/templates/wordpress-plugin/config.yml`
-- `src/templates/wordpress-plugin/agents/engineer.md`
-- `src/templates/wordpress-plugin/agents/reviewer.md`
-- `src/templates/wordpress-plugin/agents/tester.md`
-- `src/templates/wordpress-plugin/skills/prompt-task/SKILL.md`
+- `src/templates/wordpress-plugin/agents/promptcraft-engineer.md`
+- `src/templates/wordpress-plugin/agents/promptcraft-reviewer.md`
+- `src/templates/wordpress-plugin/agents/promptcraft-tester.md`
+- `src/templates/wordpress-plugin/skills/promptcraft/SKILL.md`
 
 `config.yml` — filled default config with placeholder `name` and `type: wordpress-plugin`.
 
@@ -464,16 +464,16 @@ Files:
 
 `agents/tester.md` — template tester. Covers: PHPUnit patterns, factory usage, running tests, reporting failures back to engineer.
 
-`skills/prompt-task/SKILL.md` — thin stub:
+`skills/promptcraft/SKILL.md` — thin stub:
 ```markdown
 ---
-name: prompt-task
+name: promptcraft
 description: Universal structured prompt scaffolder. Loads full logic from MCP.
 ---
 
 Before doing anything, load the full skill via MCP resource:
 
-Resource: promptcraft://skill/prompt-task
+Resource: promptcraft://skill/promptcraft
 
 Follow the loaded skill exactly. Do not proceed without loading.
 ```
@@ -491,15 +491,15 @@ git commit -m "Add wordpress-plugin template: config, agents, skills"
 
 Files:
 - `src/templates/wordpress-theme/config.yml`
-- `src/templates/wordpress-theme/agents/engineer.md`
-- `src/templates/wordpress-theme/agents/reviewer.md`
-- `src/templates/wordpress-theme/agents/tester.md`
-- `src/templates/wordpress-theme/skills/prompt-task/SKILL.md`
+- `src/templates/wordpress-theme/agents/promptcraft-engineer.md`
+- `src/templates/wordpress-theme/agents/promptcraft-reviewer.md`
+- `src/templates/wordpress-theme/agents/promptcraft-tester.md`
+- `src/templates/wordpress-theme/skills/promptcraft/SKILL.md`
 - `src/templates/generic/config.yml`
-- `src/templates/generic/agents/engineer.md`
-- `src/templates/generic/agents/reviewer.md`
-- `src/templates/generic/agents/tester.md`
-- `src/templates/generic/skills/prompt-task/SKILL.md`
+- `src/templates/generic/agents/promptcraft-engineer.md`
+- `src/templates/generic/agents/promptcraft-reviewer.md`
+- `src/templates/generic/agents/promptcraft-tester.md`
+- `src/templates/generic/skills/promptcraft/SKILL.md`
 
 WordPress theme template: adapt areas (templates, styles, blocks, customizer, woocommerce). Agents focus on `functions.php`, theme templates, Gutenberg blocks, CSS/SCSS.
 
@@ -545,7 +545,7 @@ Files:
 
 ```js
 // Reads .promptcraft/config.yml to get project type + agent names
-// For each template file (agents/*.md, skills/prompt-task/SKILL.md):
+// For each template file (agents/*.md, skills/promptcraft/SKILL.md):
 //   - If file doesn't exist → write it
 //   - If exists → ask (via @clack/prompts confirm) before overwriting
 // Preserves config.yml — never touches it
@@ -575,7 +575,7 @@ Files:
 6. Show generated config preview — ask confirm or override sections
 7. Write `.promptcraft/config.yml` (skip if exists + user says no)
 8. Write `.claude/agents/` files from template (skip existing)
-9. Write `.claude/skills/prompt-task/SKILL.md` (skip if exists)
+9. Write `.claude/skills/promptcraft/SKILL.md` (skip if exists)
 10. Patch `.claude/settings.json` — add `mcpServers.promptcraft-mcp` entry
 11. Print global `~/.claude/settings.json` snippet for Claude Code global config
 12. Print next steps
@@ -644,7 +644,7 @@ Files:
 Sections:
 1. What is promptcraft-mcp
 2. Install: `npm install -g promptcraft-mcp` or `npx promptcraft init`
-3. Quick start (3 steps: init → register MCP → use /prompt-task)
+3. Quick start (3 steps: init → register MCP → use /promptcraft)
 4. Config reference (all fields with descriptions)
 5. MCP tools reference (table: name, input, output, purpose)
 6. CLI commands (init, update, validate)

@@ -23,9 +23,9 @@ export function getDefaults(type) {
       return {
         ...base,
         agents: {
-          engineer: 'engineer',
-          reviewer: 'reviewer',
-          tester: 'tester',
+          engineer: 'promptcraft-engineer',
+          reviewer: 'promptcraft-reviewer',
+          tester: 'promptcraft-tester',
         },
         areas: [
           { id: 'rest-api', label: 'REST API' },
@@ -46,9 +46,9 @@ export function getDefaults(type) {
       return {
         ...base,
         agents: {
-          engineer: 'engineer',
-          reviewer: 'reviewer',
-          tester: 'tester',
+          engineer: 'promptcraft-engineer',
+          reviewer: 'promptcraft-reviewer',
+          tester: 'promptcraft-tester',
         },
         areas: [
           { id: 'templates', label: 'Theme Templates' },
@@ -68,9 +68,9 @@ export function getDefaults(type) {
       return {
         ...base,
         agents: {
-          engineer: 'engineer',
-          reviewer: 'reviewer',
-          tester: 'tester',
+          engineer: 'promptcraft-engineer',
+          reviewer: 'promptcraft-reviewer',
+          tester: 'promptcraft-tester',
         },
         areas: [
           { id: 'backend', label: 'Backend' },

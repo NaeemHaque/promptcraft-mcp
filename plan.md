@@ -62,11 +62,11 @@ promptcraft-mcp/
 │   │   ├── wordpress-plugin/
 │   │   │   ├── config.yml              # Default config for WP plugins
 │   │   │   ├── agents/
-│   │   │   │   ├── engineer.md
-│   │   │   │   ├── reviewer.md
-│   │   │   │   └── tester.md
+│   │   │   │   ├── promptcraft-engineer.md
+│   │   │   │   ├── promptcraft-reviewer.md
+│   │   │   │   └── promptcraft-tester.md
 │   │   │   └── skills/
-│   │   │       └── prompt-task/
+│   │   │       └── promptcraft/
 │   │   │           └── SKILL.md
 │   │   ├── wordpress-theme/
 │   │   │   └── ... (same structure)
@@ -102,9 +102,9 @@ repos:
     path: ../fluent-members-pro
 
 agents:
-  engineer: fmem-engineer       # maps to .claude/agents/fmem-engineer.md
-  reviewer: fmem-reviewer
-  tester:   fmem-test-writer
+  engineer: promptcraft-engineer   # maps to .claude/agents/promptcraft-engineer.md
+  reviewer: promptcraft-reviewer
+  tester:   promptcraft-tester
 
 areas:
   - id: rest-api
@@ -152,7 +152,7 @@ branch_patterns:
 
 | URI | Content | How used |
 |---|---|---|
-| `promptcraft://skill/prompt-task` | Full generic skill markdown | Stub skill loads this; Claude gets live content |
+| `promptcraft://skill/promptcraft` | Full generic skill markdown | Stub skill loads this; Claude gets live content |
 | `promptcraft://templates/{type}` | Template files for a project type | Used during `init` to show defaults |
 
 ---
@@ -191,7 +191,7 @@ branch_patterns:
 4. Show generated config — confirm or override each section
 5. Write .promptcraft/config.yml
 6. Write .claude/agents/ (skip existing files)
-7. Write .claude/skills/prompt-task/ stub (skip if exists)
+7. Write .claude/skills/promptcraft/ stub (skip if exists)
 8. Write MCP entry to .claude/settings.json
 9. Print global ~/.claude/settings.json snippet
 10. Print next steps
@@ -205,17 +205,17 @@ Parse and validate `.promptcraft/config.yml` against Zod schema. Print errors wi
 
 ---
 
-## Thin Stub Skill (written by init to `.claude/skills/prompt-task/SKILL.md`)
+## Thin Stub Skill (written by init to `.claude/skills/promptcraft/SKILL.md`)
 
 ```markdown
 ---
-name: prompt-task
+name: promptcraft
 description: Universal structured prompt scaffolder. Loads from MCP.
 ---
 
 Load the full skill via MCP resource before doing anything:
 
-Resource: promptcraft://skill/prompt-task
+Resource: promptcraft://skill/promptcraft
 
 Follow the loaded skill exactly.
 ```
@@ -292,7 +292,7 @@ Goal: Full engineer ↔ reviewer loop enforced in code, max cycles respected
 
 ### Phase 5 — MCP Resource (Skill)
 Files: `src/mcp/resources/skillTemplate.js`
-Goal: `promptcraft://skill/prompt-task` serves generic skill markdown dynamically
+Goal: `promptcraft://skill/promptcraft` serves generic skill markdown dynamically
 
 ### Phase 6 — TUI + Gather
 Files: `src/tui/gather.js`, `src/mcp/tools/gatherInputs.js`
@@ -320,7 +320,7 @@ Goal: `npm publish` works, GitHub Actions publishes on tag
 
 1. `node src/index.js --mcp` → MCP server starts, `tools/list` returns 10 tools
 2. `node src/index.js init` → wizard runs, generates files in test project dir
-3. Claude Code with MCP registered → `/prompt-task` → stub loads → MCP resource returns skill → TUI opens
+3. Claude Code with MCP registered → `/promptcraft` → stub loads → MCP resource returns skill → TUI opens
 4. Simulate: reviewer returns fail × 3 → `get_next_step` returns `action: abort`
 5. Simulate: reviewer pass → `get_next_step` returns tester → tester pass → `action: done`
 6. `node src/index.js validate` on valid config → passes; invalid → shows errors

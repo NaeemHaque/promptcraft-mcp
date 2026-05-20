@@ -193,9 +193,9 @@ export async function startServer() {
   server.setRequestHandler(ListResourcesRequestSchema, async () => ({
     resources: [
       {
-        uri: 'promptcraft://skill/prompt-task',
-        name: 'prompt-task skill',
-        description: 'Full generic prompt-task skill markdown',
+        uri: 'promptcraft://skill/promptcraft',
+        name: 'promptcraft skill',
+        description: 'Full generic promptcraft skill markdown',
         mimeType: 'text/markdown',
       },
       {
