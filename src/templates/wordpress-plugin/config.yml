@@ -1,0 +1,40 @@
+version: "1"
+name: "MyPlugin"
+type: wordpress-plugin
+
+repos:
+  - name: base
+    path: .
+
+agents:
+  engineer: promptcraft-engineer
+  reviewer: promptcraft-reviewer
+  tester: promptcraft-tester
+
+areas:
+  - id: rest-api
+    label: "REST API"
+  - id: admin
+    label: "Admin UI"
+  - id: hooks
+    label: "Hooks & Handlers"
+  - id: database
+    label: "Database & Migrations"
+  - id: integrations
+    label: "Integrations"
+  - id: frontend
+    label: "Frontend & Assets"
+
+task_types: [feature, fix, review, design]
+
+verify:
+  routes: app/Http/Routes/api.php
+  hooks: app/Hooks/actions.php
+
+chain:
+  max_cycles: 3
+
+branch_patterns:
+  feature: "feat/{slug}"
+  fix: "fix/{slug}"
+  design: "improve/{slug}"
