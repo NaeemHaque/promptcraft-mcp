@@ -1,0 +1,32 @@
+version: "1"
+name: "MyProject"
+type: generic
+
+repos:
+  - name: base
+    path: .
+
+agents:
+  engineer: promptcraft-engineer
+  reviewer: promptcraft-reviewer
+  tester: promptcraft-tester
+
+areas:
+  - id: backend
+    label: "Backend"
+  - id: frontend
+    label: "Frontend"
+  - id: api
+    label: "API"
+  - id: tests
+    label: "Tests"
+
+task_types: [feature, fix, review, design]
+
+chain:
+  max_cycles: 3
+
+branch_patterns:
+  feature: "feat/{slug}"
+  fix: "fix/{slug}"
+  design: "improve/{slug}"

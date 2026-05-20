@@ -1,0 +1,38 @@
+version: "1"
+name: "MyTheme"
+type: wordpress-theme
+
+repos:
+  - name: base
+    path: .
+
+agents:
+  engineer: promptcraft-engineer
+  reviewer: promptcraft-reviewer
+  tester: promptcraft-tester
+
+areas:
+  - id: templates
+    label: "Theme Templates"
+  - id: styles
+    label: "Styles & CSS"
+  - id: blocks
+    label: "Gutenberg Blocks"
+  - id: customizer
+    label: "Customizer"
+  - id: woocommerce
+    label: "WooCommerce"
+
+task_types: [feature, fix, review, design]
+
+verify:
+  routes: null
+  hooks: functions.php
+
+chain:
+  max_cycles: 3
+
+branch_patterns:
+  feature: "feat/{slug}"
+  fix: "fix/{slug}"
+  design: "improve/{slug}"
