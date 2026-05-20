@@ -1,0 +1,33 @@
+{
+  "name": "promptcraft-mcp",
+  "author": "naeemhaque",
+  "version": "0.1.0",
+  "description": "Structured prompt workflow MCP server and CLI for any project",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "promptcraft": "./src/index.js",
+    "promptcraft-mcp": "./src/index.js"
+  },
+  "files": [
+    "src/",
+    "README.md"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "latest",
+    "@clack/prompts": "^0.7",
+    "zod": "^3",
+    "js-yaml": "^4",
+    "commander": "^12"
+  },
+  "keywords": [
+    "mcp",
+    "claude",
+    "prompt",
+    "workflow",
+    "ai"
+  ]
+}
