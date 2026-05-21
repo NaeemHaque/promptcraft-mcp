@@ -31,9 +31,8 @@ export async function startServer() {
       inputSchema: {
         type: 'object',
         properties: {
-          config: { type: 'object', description: 'Parsed project config' },
+          repo_path: { type: 'string', description: 'Project root path (defaults to cwd)' },
         },
-        required: ['config'],
       },
     },
     {
@@ -42,10 +41,10 @@ export async function startServer() {
       inputSchema: {
         type: 'object',
         properties: {
-          config: { type: 'object', description: 'Parsed project config' },
+          repo_path: { type: 'string', description: 'Project root path (defaults to cwd)' },
           inputs: { type: 'object', description: 'Gathered task inputs' },
         },
-        required: ['config', 'inputs'],
+        required: ['inputs'],
       },
     },
     {
@@ -54,7 +53,7 @@ export async function startServer() {
       inputSchema: {
         type: 'object',
         properties: {
-          config: { type: 'object', description: 'Parsed project config' },
+          repo_path: { type: 'string', description: 'Project root path (defaults to cwd)' },
           inputs: { type: 'object', description: 'Gathered task inputs' },
           verify_results: {
             type: 'array',
@@ -62,7 +61,7 @@ export async function startServer() {
             items: { type: 'object' },
           },
         },
-        required: ['config', 'inputs'],
+        required: ['inputs'],
       },
     },
     {
@@ -97,9 +96,8 @@ export async function startServer() {
       inputSchema: {
         type: 'object',
         properties: {
-          config: { type: 'object', description: 'Parsed project config' },
+          repo_path: { type: 'string', description: 'Project root path (defaults to cwd)' },
         },
-        required: ['config'],
       },
     },
     {
@@ -108,9 +106,8 @@ export async function startServer() {
       inputSchema: {
         type: 'object',
         properties: {
-          config: { type: 'object', description: 'Parsed project config' },
+          repo_path: { type: 'string', description: 'Project root path (defaults to cwd)' },
         },
-        required: ['config'],
       },
     },
     {

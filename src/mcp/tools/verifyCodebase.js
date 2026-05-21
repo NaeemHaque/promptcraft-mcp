@@ -1,17 +1,18 @@
 import { readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
+import { loadConfig } from './_loadConfig.js';
 
 /**
  * Check for route/hook collisions and cross-repo flags.
- * @param {{ config: object, inputs: object }} args
+ * @param {{ repo_path?: string, inputs: object }} args
  * @returns {Promise<object>}
  */
-export async function handler({ config, inputs }) {
-  if (!config) return { error: 'Config is required' };
+export async function handler({ repo_path, inputs }) {
   if (!inputs) return { error: 'Inputs object is required' };
 
+  const { config, projectRoot } = await loadConfig(repo_path);
   const results = [];
-  const repoPath = resolve(config.repos?.[0]?.path || process.cwd());
+  const repoPath = resolve(config.repos?.[0]?.path || projectRoot);
   const goal = inputs.goal || '';
 
   // Check routes file for collisions

@@ -1,17 +1,15 @@
 import { join, resolve } from 'node:path';
 import { exists } from '../../utils/storage.js';
+import { loadConfig } from './_loadConfig.js';
 
 /**
  * Return agent roster from config with existence check.
- * @param {{ config: object }} args
+ * @param {{ repo_path?: string }} args
  * @returns {Promise<object>}
  */
-export async function handler({ config }) {
-  if (!config || !config.agents) {
-    return { error: 'Config with agents field is required' };
-  }
-
-  const repoPath = resolve(config.repos?.[0]?.path || process.cwd());
+export async function handler({ repo_path } = {}) {
+  const { config, projectRoot } = await loadConfig(repo_path);
+  const repoPath = resolve(config.repos?.[0]?.path || projectRoot);
   const agents = [];
 
   for (const [role, name] of Object.entries(config.agents)) {

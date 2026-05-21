@@ -168,7 +168,7 @@ If `init` didn't register it, add to `.claude/settings.json`:
 ```json
 {
   "mcpServers": {
-    "promptcraft-mcp": {
+    "promptcraft": {
       "command": "npx",
       "args": ["promptcraft-mcp", "--mcp"]
     }

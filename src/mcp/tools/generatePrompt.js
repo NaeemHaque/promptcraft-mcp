@@ -1,11 +1,14 @@
+import { loadConfig } from './_loadConfig.js';
+
 /**
  * Format a complete structured prompt from gathered inputs.
- * @param {{ config: object, inputs: object, verify_results?: Array }} args
+ * @param {{ repo_path?: string, inputs: object, verify_results?: Array }} args
  * @returns {Promise<object>}
  */
-export async function handler({ config, inputs, verify_results }) {
-  if (!config) return { error: 'Config is required' };
+export async function handler({ repo_path, inputs, verify_results }) {
   if (!inputs) return { error: 'Inputs object is required' };
+
+  const { config } = await loadConfig(repo_path);
 
   const {
     task_type = 'feature',
@@ -17,7 +20,7 @@ export async function handler({ config, inputs, verify_results }) {
   } = inputs;
 
   const areaLabel = config.areas?.find((a) => a.id === area)?.label || area;
-  const engineerAgent = config.agents?.engineer || 'engineer';
+  const engineerAgent = config.agents?.engineer || 'promptcraft-engineer';
   const maxCycles = config.chain?.max_cycles || 3;
 
   // Branch pattern

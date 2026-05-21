@@ -1,12 +1,13 @@
+import { loadConfig } from './_loadConfig.js';
 import { gatherInputs as tuiGather } from '../../tui/gather.js';
 
 /**
  * Gather task inputs via TUI or return fallback prompt for AskUserQuestion.
- * @param {{ config: object }} args
+ * @param {{ repo_path?: string }} args
  * @returns {Promise<object>}
  */
-export async function handler({ config }) {
-  if (!config) return { error: 'Config is required' };
+export async function handler({ repo_path }) {
+  const { config } = await loadConfig(repo_path);
 
   try {
     const result = await tuiGather(config);

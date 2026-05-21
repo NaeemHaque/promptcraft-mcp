@@ -1,5 +1,6 @@
 import { resolve, join, dirname } from 'node:path';
 import { readFile, writeFile } from 'node:fs/promises';
+import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import * as p from '@clack/prompts';
 import { writeConfig, ensureDir, exists } from '../../utils/storage.js';
@@ -172,45 +173,60 @@ export async function runInit(opts) {
     }
   }
 
-  // 11. Patch .claude/settings.json
-  const settingsPath = join(projectRoot, '.claude', 'settings.json');
-  let settings = {};
+  // 11. Register MCP server via `claude mcp add`
+  const mcpRegistered = await registerMcpServer(projectRoot);
 
-  if (await exists(settingsPath)) {
-    try {
-      settings = JSON.parse(await readFile(settingsPath, 'utf8'));
-    } catch {
-      settings = {};
-    }
+  if (mcpRegistered) {
+    p.log.success('Registered promptcraft MCP server via `claude mcp add`');
+  } else {
+    p.log.warn('Could not auto-register MCP server. Register manually:');
+    console.log('');
+    console.log('  claude mcp add promptcraft -- node /path/to/promptcraft-mcp/src/index.js --mcp');
+    console.log('');
+    console.log('  Or if installed globally:');
+    console.log('');
+    console.log('  claude mcp add promptcraft -- npx promptcraft-mcp --mcp');
+    console.log('');
   }
 
-  if (!settings.mcpServers) settings.mcpServers = {};
-  settings.mcpServers['promptcraft-mcp'] = {
-    command: 'npx',
-    args: ['promptcraft-mcp', '--mcp'],
-  };
-
-  await ensureDir(join(projectRoot, '.claude'));
-  await writeFile(settingsPath, JSON.stringify(settings, null, 2) + '\n', 'utf8');
-  p.log.success('Updated .claude/settings.json with MCP server entry');
-
-  // 12. Print global config snippet
-  console.log('');
-  p.log.info('For global access, add to ~/.claude/settings.json:');
-  console.log('');
-  console.log('  {');
-  console.log('    "mcpServers": {');
-  console.log('      "promptcraft-mcp": {');
-  console.log('        "command": "npx",');
-  console.log('        "args": ["promptcraft-mcp", "--mcp"]');
-  console.log('      }');
-  console.log('    }');
-  console.log('  }');
-  console.log('');
-
-  // 13. Next steps
+  // 12. Next steps
   p.outro('Setup complete! Next steps:\n' +
     '  1. Review .promptcraft/config.yml and customize areas/agents\n' +
     '  2. Customize .claude/agents/*.md for your project\n' +
-    '  3. Use /promptcraft in Claude Code to start a task');
+    '  3. Restart Claude Code so it picks up the MCP server\n' +
+    '  4. Use /promptcraft in Claude Code to start a task');
+}
+
+/**
+ * Register MCP server using `claude mcp add`.
+ * Tries local project scope first, falls back to global.
+ * @param {string} projectRoot
+ * @returns {Promise<boolean>} true if registered successfully
+ */
+async function registerMcpServer(projectRoot) {
+  // Determine the command to run the MCP server
+  // If installed globally via npm link or npm install -g, use npx
+  // Otherwise use absolute path to src/index.js
+  const __dir = dirname(fileURLToPath(import.meta.url));
+  const indexPath = join(__dir, '..', '..', 'index.js');
+
+  const commands = [
+    // Try project-scoped registration first
+    `claude mcp add promptcraft -s project -- node ${indexPath} --mcp`,
+    // Fall back to user-scoped
+    `claude mcp add promptcraft -s user -- node ${indexPath} --mcp`,
+    // Fall back without scope flag (older claude versions)
+    `claude mcp add promptcraft -- node ${indexPath} --mcp`,
+  ];
+
+  for (const cmd of commands) {
+    try {
+      execSync(cmd, { cwd: projectRoot, stdio: 'pipe', timeout: 10000 });
+      return true;
+    } catch {
+      // Try next command
+    }
+  }
+
+  return false;
 }
